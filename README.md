@@ -1,0 +1,51 @@
+# Home lab server
+
+Backend app for the home server management. New features will be coming up as needs will grow
+
+## Prerequisites
+
+- uv
+- Python 3.12
+
+## Commands
+
+Run the app
+
+```bash
+uv run homelab-server
+```
+
+Synchronise the project environment and development dependencies
+
+```bash
+uv sync
+```
+
+Check lint rules
+
+```bash
+uv run ruff check .
+```
+
+Check formatting
+
+```bash
+uv run ruff format --check .
+```
+
+Run tests
+
+```bash
+uv run pytest
+```
+
+## Troubleshooting
+
+### Zed editor
+
+If Basedpyright reports an unresolved import in Zed but `uv run pytest` passes, select the project’s `.venv/bin/python` interpreter.
+
+Instructions:
+1. Open Zed’s command palette: ⌘⇧P.
+2. Run `toolchain: select`.
+3. Select `.venv/bin/python` from this project
