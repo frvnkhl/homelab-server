@@ -1,0 +1,85 @@
+# Python bytecode and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+
+# Virtual environments and local package caches
+.venv/
+venv/
+.uv-cache/
+
+# Tests, coverage, linting and type checking
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.hypothesis/
+.tox/
+.nox/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.template
+!.env.sample
+*.pem
+*.key
+/config.local.*
+/config/*.local.*
+/secrets/
+
+# Runtime state, databases, logs and backups
+/data/
+/state/
+/logs/
+/backups/
+/tmp/
+/run/
+*.log
+*.pid
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite-journal
+*.sqlite3-journal
+
+# Local AI model weights (keep model configuration and source code)
+*.safetensors
+*.gguf
+
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+
+# Editor and local tooling
+.idea/
+.vscode/
+.zed/local.json
+*.swp
+*.swo
+*~
+
+# Keep uv.lock, .python-version, pyproject.toml, shared Zed settings,
+# AGENTS.md, source code, migrations and deployment templates tracked.
