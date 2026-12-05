@@ -41,11 +41,16 @@ uv run pytest
 
 ## Troubleshooting
 
+### Logging
+
+The logging level can be configured by setting the `HOMELAB_LOG_LEVEL` environment variable. The default level is INFO. To show warnings and errors only, run `HOMELAB_LOG_LEVEL=WARNING uv run homelab-server`.
+
 ### Zed editor
 
 If Basedpyright reports an unresolved import in Zed but `uv run pytest` passes, select the project’s `.venv/bin/python` interpreter.
 
 Instructions:
+
 1. Open Zed’s command palette: ⌘⇧P.
 2. Run `toolchain: select`.
 3. Select `.venv/bin/python` from this project
