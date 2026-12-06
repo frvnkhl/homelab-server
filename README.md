@@ -54,3 +54,16 @@ Instructions:
 1. Open Zed’s command palette: ⌘⇧P.
 2. Run `toolchain: select`.
 3. Select `.venv/bin/python` from this project
+
+## Current limitations
+
+### macOS memory observability
+
+The CLI reports physical memory and disk swap through `psutil`.
+Future work includes reporting the RAM occupied by the compressor and using a native macOS signal to report memory pressure.
+
+- Run `sysctl vm.swapusage` to verify disk swap usage.
+- Run `vm_stat` and multiply **Pages occupied by compressor** by the page size in the header to get the compressor’s RAM usage in bytes.
+- Open **Activity Monitor → Memory** to check memory pressure. Compression can be present while the pressure graph is green.
+
+Available memory alone cannot tell you whether an AI model will fit.
