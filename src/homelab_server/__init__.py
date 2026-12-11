@@ -104,3 +104,6 @@ def main() -> None:
 
         network_interface = network_collector.get_network_interface()
         logger.info(f"Network interface {network_interface}")
+
+    listeners = network_collector.get_tcp_listeners_for_process(1242)
+    logger.info(f"listener for 1242 {listeners}")

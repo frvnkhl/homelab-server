@@ -111,20 +111,20 @@ A collector/provider reads the OS or external service; application logic interpr
 
 ### Phase 1 — Foundation (this weekend)
 
-- [ ] Create private backend repository and GitHub board.
-- [ ] Review existing Python, uv, Zed, Ruff and Basedpyright setup.
-- [ ] Initialize package and establish test workflow.
-- [ ] Establish simple configuration and logging as needed.
-- [ ] Record project and collaboration instructions.
-- [ ] Install PostgreSQL for general development (independent of app).
+- [x] Create private backend repository and GitHub board.
+- [x] Review existing Python, uv, Zed, Ruff and Basedpyright setup.
+- [x] Initialize package and establish test workflow.
+- [x] Establish simple configuration and logging as needed.
+- [x] Record project and collaboration instructions.
+- [x] Install PostgreSQL for general development (independent of app).
 
 ### Phase 2 — System observability (this weekend)
 
-- [ ] Static system identity: hostname, macOS version, architecture, CPU cores, uptime.
-- [ ] CPU: overall/per-core utilization, sampling interval and load averages.
-- [ ] Memory: total, available, usage, swap; understand compression, unified memory and macOS memory pressure.
-- [ ] Storage: mounted volumes, capacity, APFS relationships and disk I/O counters.
-- [ ] Process discovery: PID, owner, status, CPU and RSS; understand limitations of attributing unified/GPU memory.
+- [x] Static system identity: hostname, macOS version, architecture, CPU cores, uptime.
+- [x] CPU: overall/per-core utilization, sampling interval and load averages.
+- [x] Memory: total, available, usage, swap; understand compression, unified memory and macOS memory pressure.
+- [x] Storage: mounted volumes, capacity, APFS relationships and disk I/O counters.
+- [x] Process discovery: PID, owner, status, CPU and RSS; understand limitations of attributing unified/GPU memory.
 - [ ] Networking: interfaces, addresses and traffic counters.
 - [ ] Listening TCP ports and associated processes, with permission-aware partial results.
 - [ ] Typed data structures and tests for collectors; compare results against native utilities.
