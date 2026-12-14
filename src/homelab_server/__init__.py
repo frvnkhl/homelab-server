@@ -107,3 +107,7 @@ def main() -> None:
 
     listeners = network_collector.get_tcp_listeners_for_process(1242)
     logger.info(f"listener for 1242 {listeners}")
+
+    tcp_listeners, skipped_pids = network_collector.get_tcp_listeners()
+    logger.info(f"TCP listeners: {tcp_listeners}")
+    logger.info(f"Skipped pids: {skipped_pids}")

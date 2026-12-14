@@ -1,5 +1,6 @@
 import socket
 from dataclasses import dataclass
+from ipaddress import ip_address
 
 import psutil
 
@@ -21,6 +22,7 @@ class Listener:
     local_address: str
     local_port: int
     process_name: str | None
+    bind_scope: str
 
 
 def get_network_interface():
@@ -51,7 +53,9 @@ def get_network_interface():
 
 def get_tcp_listeners_for_process(pid: int):
     process = psutil.Process(pid)
+
     connections = process.net_connections(kind="tcp")
+
     listeners = filter(lambda c: c.status == psutil.CONN_LISTEN, connections)
 
     def get_process_name() -> str | None:
@@ -71,6 +75,33 @@ def get_tcp_listeners_for_process(pid: int):
             local_address=listener.laddr.ip,
             local_port=listener.laddr.port,
             process_name=name,
+            bind_scope=classify_bind_address(listener.laddr.ip),
         )
         for listener in listeners
     ]
+
+
+def classify_bind_address(ip: str):
+    parsed_ip = ip_address(ip)
+
+    if parsed_ip.is_loopback:
+        return "loopback"
+
+    return "wildcard" if parsed_ip.is_unspecified else "specific"
+
+
+def get_tcp_listeners():
+    pids = psutil.pids()
+
+    tcp_listeners: list[Listener] = []
+    skipped_pids: dict[int, str] = {}
+    for pid in pids:
+        try:
+            listener = get_tcp_listeners_for_process(pid)
+            tcp_listeners += listener
+        except psutil.AccessDenied:
+            skipped_pids[pid] = "access_denied"
+        except psutil.NoSuchProcess:
+            skipped_pids[pid] = "no_such_process"
+
+    return tcp_listeners, skipped_pids
