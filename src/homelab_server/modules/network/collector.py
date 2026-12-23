@@ -1,9 +1,10 @@
 import socket
 from dataclasses import dataclass
-from ipaddress import ip_address
+from ipaddress import ip_address, ip_network
 
 import psutil
 
+CGNAT_NETWORK = ip_network("100.64.0.0/10")
 
 @dataclass
 class NetworkInterface:
@@ -13,6 +14,7 @@ class NetworkInterface:
     is_up: bool | None
     bytes_sent: int | None
     bytes_received: int | None
+    is_tailscale_candidate: bool
 
 
 @dataclass
@@ -45,6 +47,7 @@ def get_network_interface():
                 bytes_sent=counter.bytes_sent if counter else None,
                 bytes_received=counter.bytes_recv if counter else None,
                 is_up=stat.isup if stat else None,
+                is_tailscale_candidate=is_tailscale_candidate(ipv4)
             )
         )
 
@@ -56,7 +59,10 @@ def get_tcp_listeners_for_process(pid: int):
 
     connections = process.net_connections(kind="tcp")
 
-    listeners = filter(lambda c: c.status == psutil.CONN_LISTEN, connections)
+    listeners = [c for c in connections if c.status == psutil.CONN_LISTEN]
+
+    if not listeners:
+        return []
 
     def get_process_name() -> str | None:
         try:
@@ -105,3 +111,6 @@ def get_tcp_listeners():
             skipped_pids[pid] = "no_such_process"
 
     return tcp_listeners, skipped_pids
+
+def is_tailscale_candidate(addresses: list[str]) -> bool:
+    return any(ip_address(address) in CGNAT_NETWORK for address in addresses)

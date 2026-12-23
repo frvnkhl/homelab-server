@@ -1,4 +1,3 @@
-from ipaddress import ip_address
 import socket
 from types import SimpleNamespace
 from unittest.mock import Mock
